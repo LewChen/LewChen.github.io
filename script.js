@@ -116,7 +116,7 @@ function showQuestion() {
     document.querySelector('#number').textContent = 'Q'+String(selected+1).padStart(2,'0');
     document.querySelector('#cn').textContent = cn;
     document.querySelector('#en').textContent = en;
-    document.querySelector('#practice').href = 'english/huawei/?mode=idea#q'+(selected+1);
+    document.querySelector('#practice').href = document.querySelector('#english a[href*="mode=idea"]').href.split('#')[0]+'#q'+(selected+1);
 }
 document.querySelector('#shuffle').onclick = () => {
     selected=(selected+1+Math.floor(Math.random()*(questions.length-1)))%questions.length;

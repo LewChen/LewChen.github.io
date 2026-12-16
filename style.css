@@ -66,3 +66,4 @@ section{padding:19px;border-radius:16px}h2{font-size:19px}h3{font-size:22px;marg
     #hills circle { cx: 800px; cy: 95px; transform: none; }
     .intro p { max-width: min(15em, 73%); }
 }
+@media(max-width:960px){#english .links{display:grid;grid-template-columns:repeat(2,1fr);text-align:center}}
