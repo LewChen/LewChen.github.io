@@ -630,3 +630,21 @@ body {
     opacity: 1;
     transform: translateY(0);
 }
+
+/* English practice */
+#english { scroll-margin-top: 4rem; }
+.english-entry {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    color: var(--color-text);
+    text-decoration: none;
+}
+.english-entry p { margin-bottom: 0; }
+.english-entry span { color: var(--color-accent); white-space: nowrap; }
+.english-entry:focus-visible { outline: 2px solid var(--color-accent); }
+@media (max-width: 640px) {
+    .english-entry { flex-direction: column; align-items: flex-start; padding: 1.5rem; }
+    .nav-links { gap: clamp(0.65rem, 4vw, 1.4rem); }
+}
