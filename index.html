@@ -8,6 +8,16 @@
   <meta name="description" content="Lew Chen 的个人主页，收录英语口语练习、学习工具和公开项目。">
   <link rel="stylesheet" href="style.css?v=18">
   <script src="script.js?v=18" defer></script>
+<script>
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  navigator.serviceWorker.register('/sw.js', {updateViaCache: 'none'})
+    .catch(error => console.warn('自动更新暂不可用', error));
+}
+// Browser Back may restore a frozen homepage without a network request.
+window.addEventListener('pageshow', event => {
+  if (event.persisted && navigator.serviceWorker?.controller) location.reload();
+});
+</script>
 </head>
 <body id="top">
 <header>
@@ -29,9 +39,9 @@
   <div class="grid">
     <section id="english">
       <div class="tag"><svg viewBox="0 0 24 24"><path d="M4 10v4m4-8v12m4-15v18m4-15v12m4-8v4"/></svg>英语</div>
-      <h3><a href="english/huawei/?v=6d39d15">华为语言测评 <span>→</span></a></h3>
+      <h3><a href="english/huawei/">华为语言测评 <span>→</span></a></h3>
       <p>57 道口语题，先用中文理清思路，再用英语限时练习。</p>
-      <div class="links"><a class="primary" href="english/huawei/?v=6d39d15">进入练习</a><a href="english/huawei/?v=6d39d15#materials">答题素材</a><a href="english/huawei/?v=6d39d15&amp;mode=idea#q1">中文思路</a><a href="english/huawei/?v=6d39d15&amp;mode=test#random">随机抽题</a></div>
+      <div class="links"><a class="primary" href="english/huawei/">进入练习</a><a href="english/huawei/#materials">答题素材</a><a href="english/huawei/?mode=idea#q1">中文思路</a><a href="english/huawei/?mode=test#random">随机抽题</a></div>
     </section>
     <section id="code">
       <div class="tag"><svg viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 4l-4 16"/></svg>开发</div>
@@ -43,7 +53,7 @@
   <section class="today">
     <div class="today-title"><b>今日一题</b><span class="label" id="number"></span></div>
     <div class="prompt" aria-live="polite"><strong id="en" lang="en"></strong><p id="cn"></p></div>
-    <div class="actions"><button id="shuffle">换一题</button><a id="practice" href="english/huawei/?v=6d39d15">练这题 →</a></div>
+    <div class="actions"><button id="shuffle">换一题</button><a id="practice" href="english/huawei/">练这题 →</a></div>
   </section>
 </main>
 <footer><span>© Lew Chen</span><a href="#top">回到顶部 ↑</a></footer>
