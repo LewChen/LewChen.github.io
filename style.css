@@ -67,3 +67,13 @@ section{padding:19px;border-radius:16px}h2{font-size:19px}h3{font-size:22px;marg
     .intro p { max-width: min(15em, 73%); }
 }
 @media(max-width:960px){#english .links{display:grid;grid-template-columns:repeat(2,1fr);text-align:center}}
+
+#code{grid-column:1/-1}
+@media(min-width:711px){
+  .grid #code{display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:24px}
+  #code .tag{grid-row:1/3}
+  #code h3{margin:0;font-size:19px}
+  #code h3 a{display:inline-flex;gap:8px}
+  #code .links{grid-column:3;grid-row:1/3;padding:0;margin:0}
+}
+@media(max-width:440px){header nav a[href="#modules"]{display:none}}
