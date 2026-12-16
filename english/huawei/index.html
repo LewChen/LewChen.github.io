@@ -102,5 +102,12 @@ function jump(id){
 }
 all('a[href^="#"]').forEach(a=>a.onclick=e=>{e.preventDefault();const id=a.hash.slice(1);history.replaceState(null,'','#'+id);jump(id)});
 $('#rand').onclick=()=>{let q=current(),pool=qs.filter(c=>c!==q||q.getBoundingClientRect().top>innerHeight);let c=pool[Math.floor(Math.random()*pool.length)];history.replaceState(null,'','#'+c.id);jump(c.id)};
-window.addEventListener('load',()=>{if(location.hash)requestAnimationFrame(()=>jump(location.hash.slice(1)))});
+window.addEventListener('load',()=>{
+ const mode=new URLSearchParams(location.search).get('mode');
+ const target=location.hash.slice(1);
+ if(['test','idea'].includes(mode))switchMode(mode);
+ document.documentElement.style.setProperty('--offset',nav.offsetHeight+10+'px');
+ if(target==='random') $('#rand').click();
+ else if(target) jump(target);
+});
 </script></body></html>
