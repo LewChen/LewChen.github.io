@@ -1,7 +1,7 @@
 // Only refresh this site's pages and assets. Leave other GitHub Pages projects alone.
 const paths = new Set([
   '/', '/index.html', '/english/huawei/', '/english/huawei/index.html',
-  '/style.css', '/script.js', '/flame.png'
+  '/english/huawei/practice.css', '/style.css', '/script.js', '/flame.png'
 ]);
 
 self.addEventListener('install', event => event.waitUntil(self.skipWaiting()));

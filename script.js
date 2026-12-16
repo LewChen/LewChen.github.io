@@ -50,6 +50,9 @@ function landscape() {
 }
 landscape();
 
+if (document.querySelector('#practice')) initDailyQuestion();
+
+function initDailyQuestion() {
 const questions = [
     ["你生活环境小时候和现在的不同", "How has your living environment changed from childhood to now?"],
     ["大城市房屋短缺需要政府负责吗", "Do you think the housing shortage in big cities should be solved only by the government?"],
@@ -123,3 +126,4 @@ document.querySelector('#shuffle').onclick = () => {
     showQuestion();
 };
 showQuestion();
+}
