@@ -113,3 +113,8 @@ body[data-mode=idea] section .enq,body[data-mode=idea] section .answer{display:n
  section{break-inside:avoid}
  h2{break-after:avoid}
 }
+.variant summary{color:var(--accent)}
+.variant p[lang=en]:last-child{background:var(--light);padding:10px 14px;border-radius:10px}
+.test section:not(.show) .variant,body[data-mode=cn] .variant [lang=en],body[data-mode=idea] .variant [lang=en],body[data-mode=en] .variant p:not([lang]){display:none}
+@media(max-width:420px){.shortcuts{gap:0}.shortcuts a{padding-inline:0}}
+.variant{scroll-margin-top:var(--offset)}

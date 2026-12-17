@@ -110,7 +110,13 @@ const questions = [
     ["如果时间旅行，想见谁？", "If you could travel through time, who would you like to meet?"],
     ["最喜欢的城市", "What is your favorite city, and why?"],
     ["详细旅行计划还是自由旅行？", "Do you prefer planning every detail of a trip or traveling without a fixed schedule?"],
-    ["怎么看待中国传统中重视儿子的现象？", "What do you think of the traditional preference for sons in some Chinese families?"]
+    ["怎么看待中国传统中重视儿子的现象？", "What do you think of the traditional preference for sons in some Chinese families?"],
+    ["我们该如何保护我们的历史？", "How can we protect our history?"],
+    ["快餐不健康，所以我们应该禁止它。你同意还是不同意？", "Fast food is unhealthy, so we should ban it. Do you agree or disagree?"],
+    ["对环境的破坏是否是人们生活水平提高的必然结果？", "Does a better standard of living always lead to damage to the environment?"],
+    ["应该限制人们在餐厅和剧院等公共场合使用手机吗？", "Do you agree that phone use should be limited in public places like restaurants and theaters?"],
+    ["从书本或工作中你学到的重要知识是什么？", "What is an important lesson you learned from books or work?"],
+    ["你做过最特别的一道菜是什么？为什么特别？", "What is the most unusual dish you have ever made, and why was it special?"]
 ];
 const now = new Date();
 let selected = (Math.floor((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-Date.UTC(2026,11,17))/86400000)%questions.length+questions.length)%questions.length;
