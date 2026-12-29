@@ -1,5 +1,6 @@
 // Only refresh this site's pages and assets. Leave other GitHub Pages projects alone.
 const paths = new Set([
+  '/weather/', '/weather/index.html', '/weather/weather.css', '/weather/weather.js', '/weather/data.js',
   '/projects/fujian/', '/projects/fujian/index.html',
   '/projects/fujian/project.css', '/projects/fujian/project.js',
   '/', '/index.html', '/english/huawei/', '/english/huawei/index.html',

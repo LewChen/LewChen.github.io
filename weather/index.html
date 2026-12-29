@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>气象数据与实验 · Lew Chen</title>
+  <meta name="description" content="华东逐日降水分布、多点气象数据提取、南京降雨预测回测。查看真实网格数据，下载 CSV 及实验代码。">
+  <link rel="icon" href="../flame.png">
+  <link rel="stylesheet" href="../style.css?v=21">
+  <link rel="stylesheet" href="weather.css">
+  <script src="../script.js?v=63" defer></script>
+  <script src="data.js" defer></script>
+  <script src="weather.js" defer></script>
+</head>
+<body id="top">
+<header>
+  <a class="brand" href="../" aria-label="Lew Chen 首页"><svg width="34" height="30" viewBox="0 0 34 30" aria-hidden="true"><path fill="#3567db" d="M0 26 14 2l5 8-9 16z"/><path fill="#648ef3" d="m13 26 10-17 11 17z"/><circle fill="#f19652" cx="29" cy="4" r="3.5"/></svg>Lew Chen</a>
+  <nav aria-label="案例导航"><a href="../">首页</a><a href="#rain">降水分布</a><a href="#series">数据提取</a><a href="#batch">批量匹配</a><a href="#model">预测实验</a>
+  <button id="theme" aria-label="切换深浅主题"><svg viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/></svg></button></nav>
+</header>
+<main>
+  <div class="hero">
+    <svg id="hills" viewBox="0 0 920 360" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient id="mist" x2="0" y2="1"><stop stop-color="#e1edff"/><stop offset=".72" stop-color="#fff8ef"/></linearGradient></defs>
+      <path fill="url(#mist)" d="M0 0H920V360H0z"/><circle cx="638" cy="86" r="36" transform="translate(638 86) scale(.88 1) translate(-638 -86)" fill="#ffa364"/>
+      <path d="M480 99q8-3 14 4 5-10 16-11m-70-10q7-2 11 3 6-8 13-8m43 44q5-3 9 1 5-7 11-7" stroke="#3e638e" fill="none" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <div class="intro">
+      <span class="label">METEOROLOGY · 2025</span>
+      <h1>气象数据与实验<span>.</span></h1>
+      <p>从一场雨的空间分布，到一整年的预测检验。</p>
+    </div>
+  </div>
+  <noscript>请启用 JavaScript 查看交互图表。页面底部提供原始数据及处理代码。</noscript>
+  <section id="rain">
+    <div class="eyebrow"><span class="label">01 / NETCDF</span><button data-share="rain">复制案例链接 ↗</button></div>
+    <h2>一场雨下在哪里？</h2>
+    <p>从华东区域的 NetCDF 文件中读取 221 个网格，查看每天的降水量。选中网格可查看前后各 7 天的变化。</p>
+    <div class="split">
+      <div class="mapPane">
+        <div class="row"><strong>日降水量 <small>mm</small></strong><span id="mapDate"></span></div>
+        <div id="raster" role="group" aria-label="日降水网格，方向键可移动选点"></div>
+        <div id="scale"></div>
+        <div class="controls">
+          <button id="prev" aria-label="前一天">←</button>
+          <input type="date" id="day" min="2025-01-01" max="2025-12-31" aria-label="查看日期" value="2025-08-11">
+          <button id="next" aria-label="后一天">→</button>
+          <button id="peak">南京峰值日</button>
+        </div>
+      </div>
+      <div class="spot">
+        <div class="row"><label for="point">快速定位</label><select id="point"></select></div>
+        <div class="stat" id="location" aria-live="polite"></div>
+        <div class="row"><strong>选中网格 · 15 天降水</strong><small>mm</small></div>
+        <div id="timeline"></div>
+        <p id="spatial"></p>
+        <div class="links"><button class="primary" id="saveGrid">下载当日网格 CSV ↓</button><a href="#series">查看全年数据 ↓</a></div>
+      </div>
+    </div>
+    <details><summary>数据范围与处理方法</summary>
+      <p>读取 PRECTOTCORR（日订正降水），按时间、纬度、经度提取二维切片。网格中心范围为 27°–35°N、115°–122.5°E，纬向间隔 0.5°，经向间隔 0.625°。北在上、东在右，颜色按格点原值分级，没有空间插值。矩形范围含海域，峰值取全部 221 格的最大值。</p>
+      <p>时间沿用 NASA POWER 当地太阳时（LST）。网格代表一定范围内的再分析值，不等同于气象站实测或全市平均。15 天窗口遇到年初或年末时整体平移。</p>
+    </details>
+  </section>
+  <section id="series">
+    <div class="eyebrow"><span class="label">02 / TIME SERIES</span><button data-share="series">复制案例链接 ↗</button></div>
+    <h2>按经纬度提取气温和降水</h2>
+    <p>输入华东示例区域内的坐标，匹配最近的经纬度网格。可下载单点全年记录，或一次导出六个示例地点。</p>
+    <form id="coordinates">
+      <label>经度 °E<input name="lon" type="number" min="115" max="122.5" step="any" required></label>
+      <label>纬度 °N<input name="lat" type="number" min="27" max="35" step="any" required></label>
+      <button class="primary" type="submit">提取数据</button>
+    </form>
+    <div class="pills" id="presets"></div>
+    <p id="matched" aria-live="polite"></p>
+    <div id="annual" class="metrics"></div>
+    <div class="row"><strong id="monthTitle">逐月统计</strong><div class="pills" id="mode"><button data-mode="rain" aria-pressed="true">降水量</button><button data-mode="temp" aria-pressed="false">平均气温</button></div></div>
+    <div id="monthly"></div>
+    <div id="monthDetail" aria-live="polite"></div>
+    <div class="links"><button id="savePoint" class="primary">逐日 CSV ↓</button><button id="saveMonth">逐月 CSV ↓</button><button id="saveCities">六地逐日 CSV ↓</button></div>
+    <details><summary>匹配、汇总与质量检查</summary>
+      <p>经度、纬度分别取最近的网格中心，恰好等距时取较大的坐标值。导出表保留原始查询坐标、匹配坐标与日期。示例城市名仅标记查询点。</p>
+      <p>2 米平均气温（T2M）按日值求算术平均，日订正降水按日累加。降水日按日降水量 ≥ 1 mm 统计。两个原始文件各含 365 天 × 221 格，已检查时间连续性、缺失值、变量范围，并用南京点查询复核全部 730 个日值。</p>
+    </details>
+  </section>
+  <section id="batch">
+    <div class="eyebrow"><span class="label">03 / DATA MATCHING</span><button data-share="batch">复制案例链接 ↗</button></div>
+    <h2>给外业采样记录补上天气数据</h2>
+    <p>把采样表中的日期、经度、纬度三列直接粘贴进来，按行匹配 2025 年的网格数据。超出范围或日期有误的记录会保留原行号，便于回查。</p>
+    <div class="batchBox">
+      <div class="row"><label for="samples">输入记录 · 不含表头</label><button id="example">恢复示例</button></div>
+      <textarea id="samples" rows="5" spellcheck="false" placeholder="2025-08-11,118.80,32.06"></textarea>
+      <p>日期格式为 YYYY-MM-DD。列间用制表符、逗号或空格分隔，最多 500 行。数据仅在本机浏览器处理，分享链接不包含输入内容。</p>
+    </div>
+    <div class="row"><strong id="result" aria-live="polite"></strong><button class="primary" id="saveBatch">下载匹配表 ↓</button></div>
+    <div class="scroll batchTable"><table><thead><tr><th>原行</th><th>日期</th><th>匹配网格 °E / °N</th><th>气温 °C</th><th>降水 mm</th><th>状态</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <details><summary>示例说明与使用限制</summary><p>输入框默认显示模拟的采样清单，最后一行特意放入范围外的点。气象值来自真实网格。坐标范围为 115°–122.5°E、27°–35°N，时间按 LST 划日。只按所填日期匹配，不做时区换算。空行跳过，重复记录分别保留，缺失或出界不补零。表格预览前十条，下载包含全部匹配结果。</p></details>
+  </section>
+  <section id="model">
+    <div class="eyebrow"><span class="label">04 / BACKTEST</span><button data-share="model">复制案例链接 ↗</button></div>
+    <h2>能用前一天的天气判断次日降雨吗？</h2>
+    <p>用南京示例点 2015–2024 年资料训练逻辑回归，留出 2025 年全年检验。预测目标为次日降水量 ≥ 1 mm，基线沿用前一天的降水状态。</p>
+    <div class="experiment">
+      <div class="row"><label for="threshold">报雨概率阈值</label><output for="threshold" id="pct"></output><button id="reset">恢复 50%</button></div>
+      <input id="threshold" type="range" min="10" max="90" step="5" value="50">
+      <div class="row"><small>10% · 更容易报雨</small><small>90% · 更少报雨</small></div>
+    </div>
+    <div id="verdict" aria-live="polite"></div>
+    <div id="matrix"></div>
+    <div class="legend" id="legend"></div>
+    <div class="scroll"><table><caption>2025 年逐日检验</caption><thead><tr><th>方法</th><th>CSI</th><th>命中率 POD</th><th>空报率 FAR</th></tr></thead><tbody id="scores"></tbody></table></div>
+    <div class="links"><button class="primary" id="saveModel">下载逐日检验 CSV ↓</button><a href="prepare.py" download>实验代码 ↓</a></div>
+    <details><summary>实验设计、指标公式与适用范围</summary>
+      <p>用前一天的气温、降水、相对湿度、地面气压和风速预测当日是否降水。按目标日期切分，训练期从 2015 年 1 月 2 日开始，共 3,652 条。标准化与模型拟合只用训练集，测试期 365 条。比较概率时保留六位小数，达到阈值即报雨。</p>
+      <p>CSI = 命中 /（命中 + 漏报 + 空报），POD = 命中 /（命中 + 漏报），FAR = 空报 /（命中 + 空报）。分母为零时显示横线。CSI 和 POD 越高越好，FAR 越低越好。</p>
+      <p>这是单一网格的历史回测，输入和检验参考均来自再分析资料。调节阈值仅演示取舍，不能用同一测试集选出阈值后再宣称泛化效果。本实验不提供实时预报。</p>
+    </details>
+  </section>
+  <section class="sources" id="sources">
+    <h2>数据来源与复现</h2>
+    <p>四个案例均使用 NASA 兰利研究中心 POWER 项目（NASA 地球科学部资助）的公开数据，按当地太阳时统计。2026 年 12 月 30 日获取，点查询为 Daily API v2.10.6，区域文件为 POWER 10.0.0。本站完成网格提取、统计、绘图和回测。</p>
+    <div class="refs"><a href="https://power.larc.nasa.gov/docs/faqs/data/">NASA POWER ↗</a><a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans">CC BY 4.0 ↗</a><a href="reproduce.zip" download>原始文件与复现代码 ↓</a></div>
+    <div class="request"><div><strong>有类似的处理需求？</strong><p>可复制清单，填写后发给我。请勿提供账号或保密资料。</p></div><button id="copy">复制需求清单</button></div>
+    <pre id="manual" hidden></pre>
+  </section>
+</main>
+<footer><a href="../">← 返回 Lew Chen 首页</a><a href="#top">回到顶部 ↑</a></footer>
+<div id="notice" role="status"></div>
+</body></html>

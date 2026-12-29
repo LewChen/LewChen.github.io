@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Lew Chen · 个人主页</title>
   <link rel="icon" type="image/png" sizes="64x64" href="/flame.png">
-  <meta name="description" content="Lew Chen 的个人主页，收录英语口语练习、学习工具和公开项目。">
-  <link rel="stylesheet" href="style.css?v=20">
+  <meta name="description" content="Lew Chen 的个人主页，收录气象数据案例、英语口语练习和公开项目。">
+  <link rel="stylesheet" href="style.css?v=21">
   <script src="script.js?v=63" defer></script>
 <script>
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
@@ -22,7 +22,7 @@ window.addEventListener('pageshow', event => {
 <body id="top">
 <header>
   <a class="brand" href="#top" aria-label="Lew Chen 首页"><svg width="34" height="30" viewBox="0 0 34 30" aria-hidden="true"><path fill="#3567db" d="M0 26 14 2l5 8-9 16z"/><path fill="#648ef3" d="m13 26 10-17 11 17z"/><circle fill="#f19652" cx="29" cy="4" r="3.5"/></svg>Lew Chen</a>
-  <nav aria-label="主导航"><a href="#modules">模块</a><a href="#english">英语</a><a href="#projects">横向</a><a href="https://github.com/LewChen">GitHub ↗</a>
+  <nav aria-label="主导航"><a href="#modules">模块</a><a href="#english">英语</a><a href="#projects">横向</a><a href="weather/">气象</a><a href="https://github.com/LewChen">GitHub ↗</a>
   <button id="theme" aria-label="切换深浅主题"><svg viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/></svg></button></nav>
 </header>
 <main>
@@ -35,7 +35,7 @@ window.addEventListener('pageshow', event => {
     <div class="intro"><span class="label">PERSONAL SPACE</span><h1>Lew Chen<span>.</span></h1>
     <p>写代码，练英语，做些自己每天用得上的小工具。</p></div>
   </div>
-  <div class="heading" id="modules"><h2>常用模块</h2><span class="label">03 MODULES</span></div>
+  <div class="heading" id="modules"><h2>常用模块</h2><span class="label">04 MODULES</span></div>
   <div class="grid">
     <section id="english">
       <div class="tag"><svg viewBox="0 0 24 24"><path d="M4 10v4m4-8v12m4-15v18m4-15v12m4-8v4"/></svg>英语</div>
@@ -48,6 +48,12 @@ window.addEventListener('pageshow', event => {
       <h3><a href="projects/fujian/index.html">福建海上强对流 <span>→</span></a></h3>
       <p>从站点观测到逐小时预报，读懂一次强降水和雷暴大风个例。</p>
       <div class="links"><a class="primary" href="projects/fujian/index.html">项目介绍</a><a href="projects/fujian/index.html#case">个例读图</a><a href="projects/fujian/index.html#m35">检验评估</a></div>
+    </section>
+    <section id="weather">
+      <div class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 16v-4m5 4V7m5 9V4"/></svg>气象</div>
+      <h3><a href="weather/">气象数据与实验 <span>→</span></a></h3>
+      <p>查看降水分布，批量匹配采样数据，检验次日降雨预测。</p>
+      <div class="links"><a class="primary" href="weather/">查看案例</a><a href="weather/#batch">批量匹配</a><a href="weather/#model">预测实验</a></div>
     </section>
     <section id="code">
       <div class="tag"><svg viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 4l-4 16"/></svg>开发</div>
